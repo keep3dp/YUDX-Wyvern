@@ -128,6 +128,13 @@ Each fan moves about 1.6 CFM through its duct (rated 6.31 CFM with nothing attac
 
 The full set of tests, including comparisons with the stock YUDX and 3010 toolheads, is in the [airflow study](docs/airflow-study.md).
 
+## What's next
+
+- Finish assembling the YUDX
+- Test movement and actual print area loss on both X and Y
+- Test bridging, overhangs and speed
+- Test resonance
+
 ## Credits
 
 - YUDX tool changer, the design this remixes: \[dumplinglab, [LINK](https://github.com/dumplinglab/YUDX-tool-changer), GPL 3.0\]
