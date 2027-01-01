@@ -4,7 +4,7 @@ Dual 5015 part cooling and a Cartographer V4 mount for the YUDX tool changer hea
 
 This is a remix. Only the modified and new parts are here. Print the rest of the head, and the dock, from the original YUDX files.
 
-**Status: beta.** Earlier versions of the ducts have been test printed. The final ducts have not been test-sliced or printed in the supplied 45 degree orientation. The Cartographer mount, zip tie slots and X striker fit are not yet confirmed on a printer.
+**Status: beta.** The ducts print fine as supplied, without rotating, with the right support settings. The Cartographer mount, zip tie slots and X striker fit are not yet confirmed on a printer.
 
 ## Files
 
@@ -12,7 +12,7 @@ STEP files are in [CAD](CAD/). STL files are in [STL](STL/).
 
 | Part | What it does | Download |
 |---|---|---|
-| Wyvern ducts | Both blower ducts in one piece, with the rear deflector wall and Cartographer V4 mount | [YUDX Wyvern ducts.step](CAD/YUDX%20Wyvern%20ducts.step), [YUDX Wyvern ducts.stl](STL/YUDX%20Wyvern%20ducts.stl), [YUDX Wyvern ducts print orientation.stl](STL/YUDX%20Wyvern%20ducts%20print%20orientation.stl) |
+| Wyvern ducts | Both blower ducts in one piece, with the rear deflector wall and Cartographer V4 mount | [YUDX Wyvern ducts.step](CAD/YUDX%20Wyvern%20ducts.step), [YUDX Wyvern ducts.stl](STL/YUDX%20Wyvern%20ducts.stl) |
 | X Carriage Extruder Connector | Rear mount with holes for the blowers and zip tie slots beside the cable holes | [X Carriage Extruder Connector.step](CAD/X%20Carriage%20Extruder%20Connector.step), [X Carriage Extruder Connector.stl](STL/X%20Carriage%20Extruder%20Connector.stl) |
 | X endstop striker | Lets the narrower travel still reach the X switch | [X endstop striker.step](CAD/X%20endstop%20striker.step), [X endstop striker.stl](STL/X%20endstop%20striker.stl) |
 
