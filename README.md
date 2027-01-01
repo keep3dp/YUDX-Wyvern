@@ -117,6 +117,7 @@ The full set of tests, including comparisons with the stock YUDX and 3010 toolhe
 
 - YUDX tool changer, the design this remixes: \[dumplinglab, [LINK](https://github.com/dumplinglab/YUDX-tool-changer), GPL 3.0\]
 - YUDX Mantis EVVE, the duct and fan mount layout this builds on: \[Keep3DP, Unreleased, GPL 3.0\]
+- YUDX extruder modded parts (3010 blower fans with Cartographer): \[@Christ_3732463, https://www.printables.com/model/1968922-yudx-extruder-modded-parts, CC-Public Domain\]
 
 
 Original YUDX files are not included. Get them from their authors.
