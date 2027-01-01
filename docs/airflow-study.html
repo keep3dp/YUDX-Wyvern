@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YUDX Wyvern airflow study</title><style>
+:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px}h1{font-size:2.2rem;margin-bottom:.2em}h2{margin-top:2em;border-bottom:1px solid #8884;padding-bottom:.2em}
+img{max-width:100%;height:auto;background:#fff;border-radius:8px}figure{margin:1.5em 0}figcaption{font-size:.9rem;opacity:.75}.t{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #8886;padding:6px 10px;text-align:left;vertical-align:top}code{overflow-wrap:anywhere}</style></head><body>
+<p><a href="index.html">Back to the project page</a></p>
+<h1 id="yudx-wyvern-airflow-study">YUDX Wyvern airflow study</h1>
+<p>These are computer simulations. Nothing here was measured on a
+printed head.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>The released Wyvern ducts (deflector wall) give 9.0 m/s near the
+nozzle at 1.2 mm over the bed and 5.8 m/s at 0.3 mm.</li>
+<li>The 3010 toolhead gives 3.6 m/s and 4.7 m/s at the same two heights,
+with 0.9 CFM per fan against 1.6.</li>
+<li>Close to the bed the Wyvern's sides get less air than its front and
+back.</li>
+<li>At 0.3 mm the first design had a slightly higher average (6.4
+against 5.8 m/s, within the uncertainty), but the Wyvern's weakest slice
+is stronger (3.7 against 2.4 m/s).</li>
+<li>A comparison with the stock YUDX toolhead will be added. Its
+simulation is not finished.</li>
+</ul>
+<p><img src="images/airflow-summary.png"
+alt="Air speed near the nozzle and flow per fan for each design." /></p>
+<h2 id="how-the-tests-were-run">How the tests were run</h2>
+<ul>
+<li>OpenFOAM v2412, <code>simpleFoam</code>, steady flow, k-omega SST
+turbulence model.</li>
+<li>Air at 40 °C. No heat from the hotend or bed. The bed is a flat wall
+0.2 mm below the nozzle tip.</li>
+<li>Each blower is a straight-line fan curve. 5015: 6.31 CFM free flow,
+23.7 mmH2O static pressure. 3010: 2.13 CFM, 15.18 mmH2O.</li>
+<li>The hotend cooling fan is not running.</li>
+<li><strong>Ring:</strong> area-weighted mean air speed 3 to 6 mm from
+the nozzle axis. Front, back, left and right are quarters of that ring.
+<strong>Weakest</strong> is the slowest 15° slice.</li>
+</ul>
+<h2 id="results-12-mm-over-the-bed-ms">Results, 1.2 mm over the bed
+(m/s)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Ring</th>
+<th>Front</th>
+<th>Back</th>
+<th>Left</th>
+<th>Right</th>
+<th>Weakest 15°</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mantis, as designed</td>
+<td>6.3</td>
+<td>8.3</td>
+<td>4.0</td>
+<td>5.9</td>
+<td>7.1</td>
+<td>2.9</td>
+</tr>
+<tr class="even">
+<td>Shortened openings</td>
+<td>8.3</td>
+<td>8.7</td>
+<td>7.5</td>
+<td>8.5</td>
+<td>8.5</td>
+<td>6.8</td>
+</tr>
+<tr class="odd">
+<td>Angled vanes 12 mm</td>
+<td>8.7</td>
+<td>8.7</td>
+<td>8.4</td>
+<td>8.8</td>
+<td>9.0</td>
+<td>7.6</td>
+</tr>
+<tr class="even">
+<td>Angled vanes 10 mm</td>
+<td>8.7</td>
+<td>8.7</td>
+<td>8.5</td>
+<td>8.6</td>
+<td>8.9</td>
+<td>7.5</td>
+</tr>
+<tr class="odd">
+<td>Deflector wall (Wyvern)</td>
+<td>9.0</td>
+<td>9.2</td>
+<td>8.2</td>
+<td>9.4</td>
+<td>9.4</td>
+<td>7.7</td>
+</tr>
+<tr class="even">
+<td>Wyvern with inside ribs</td>
+<td>5.5</td>
+<td>5.6</td>
+<td>4.7</td>
+<td>6.1</td>
+<td>5.7</td>
+<td>3.5</td>
+</tr>
+<tr class="odd">
+<td>3010 toolhead</td>
+<td>3.6</td>
+<td>3.7</td>
+<td>3.2</td>
+<td>3.7</td>
+<td>4.0</td>
+<td>2.7</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results-03-mm-over-the-bed-ms">Results, 0.3 mm over the bed
+(m/s)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Ring</th>
+<th>Front</th>
+<th>Back</th>
+<th>Left</th>
+<th>Right</th>
+<th>Weakest 15°</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mantis, as designed</td>
+<td>6.4</td>
+<td>7.5</td>
+<td>3.9</td>
+<td>7.4</td>
+<td>6.7</td>
+<td>2.4</td>
+</tr>
+<tr class="even">
+<td>Shortened openings</td>
+<td>5.6</td>
+<td>6.7</td>
+<td>6.1</td>
+<td>4.5</td>
+<td>4.9</td>
+<td>3.6</td>
+</tr>
+<tr class="odd">
+<td>Angled vanes 12 mm</td>
+<td>5.2</td>
+<td>6.8</td>
+<td>7.1</td>
+<td>3.0</td>
+<td>4.0</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<td>Angled vanes 10 mm</td>
+<td>5.2</td>
+<td>6.5</td>
+<td>7.0</td>
+<td>3.7</td>
+<td>3.7</td>
+<td>2.6</td>
+</tr>
+<tr class="odd">
+<td>Deflector wall (Wyvern)</td>
+<td>5.8</td>
+<td>6.9</td>
+<td>6.8</td>
+<td>4.8</td>
+<td>4.8</td>
+<td>3.7</td>
+</tr>
+<tr class="even">
+<td>Wyvern with inside ribs</td>
+<td>5.4</td>
+<td>5.4</td>
+<td>4.9</td>
+<td>4.2</td>
+<td>7.2</td>
+<td>3.1</td>
+</tr>
+<tr class="odd">
+<td>3010 toolhead</td>
+<td>4.7</td>
+<td>3.9</td>
+<td>3.8</td>
+<td>6.0</td>
+<td>5.1</td>
+<td>2.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="flow-per-fan-cfm">Flow per fan (CFM)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Left fan</th>
+<th>Right fan</th>
+<th>Mesh cells</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mantis, as designed</td>
+<td>2.08</td>
+<td>2.07</td>
+<td>413,425</td>
+</tr>
+<tr class="even">
+<td>Shortened openings</td>
+<td>1.39</td>
+<td>1.39</td>
+<td>412,260</td>
+</tr>
+<tr class="odd">
+<td>Angled vanes 12 mm</td>
+<td>1.46</td>
+<td>1.46</td>
+<td>412,914</td>
+</tr>
+<tr class="even">
+<td>Angled vanes 10 mm</td>
+<td>1.40</td>
+<td>1.40</td>
+<td>412,738</td>
+</tr>
+<tr class="odd">
+<td>Deflector wall (Wyvern)</td>
+<td>1.62</td>
+<td>1.63</td>
+<td>413,102</td>
+</tr>
+<tr class="even">
+<td>Wyvern with inside ribs</td>
+<td>1.39</td>
+<td>1.39</td>
+<td>413,442</td>
+</tr>
+<tr class="odd">
+<td>3010 toolhead</td>
+<td>0.94</td>
+<td>0.93</td>
+<td>372,956</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-history">Design history</h2>
+<h3 id="shortened-openings-and-angled-vanes">Shortened openings and
+angled vanes</h3>
+<p>The duct design as first tested ("Mantis") moved the most air, but
+little of it reached the back of the nozzle. Shortening the back of each
+opening evened out the ring. Angled vanes changed little at 1.2 mm
+(within the uncertainty) and left the sides weak close to the bed.</p>
+<p><img src="images/airflow-openings-and-vanes.png"
+alt="Mantis, shortened openings and two vane lengths." /></p>
+<h3 id="deflector-wall">Deflector wall</h3>
+<p>A wall behind the nozzle turns air back toward it. Against the vane
+designs it moved a little more air and had a stronger weakest slice at
+0.3 mm. This is the released Wyvern design.</p>
+<p><img src="images/airflow-deflector.png"
+alt="Before and after the deflector wall. The first column is the design as first tested." /></p>
+<h3 id="ribs-inside-the-ducts">Ribs inside the ducts</h3>
+<p>Ribs were tried to print the ducts without supports inside. Flow fell
+from 1.63 to 1.39 CFM per fan and ring speed at 1.2 mm from 9.0 to 5.5
+m/s, so the ribs were not released. The ribs are about one mesh cell
+thick, so treat the size of the loss with caution.</p>
+<p><img src="images/airflow-ribs.png"
+alt="Smooth and ribbed ducts." /></p>
+<h2 id="wyvern-against-the-3010-toolhead">Wyvern against the 3010
+toolhead</h2>
+<p><img src="images/airflow-3010.png"
+alt="Wyvern and 3010 toolhead: air speed near the nozzle and a side view." /></p>
+<p>This compares two whole toolheads with different fans, so the gap is
+not due to duct shape alone. Things that affect the 3010 result:</p>
+<ul>
+<li>The nozzle position was worked out from the heatsink fan screw holes
+(8 mm below the ducts). A different height would change the result.</li>
+<li>The two duct openings in the model differ in area (144 and 116
+mm²).</li>
+<li>The silicone sock overlaps a duct wall by about 1 mm, and the
+heatsink overlaps on one side by about the same.</li>
+<li>One thin front plate would not mesh and was replaced with a simple
+stand-in.</li>
+</ul>
+<h2 id="earlier-bracket-layouts">Earlier bracket layouts</h2>
+<p>Before the current duct design, two other 5015 layouts were simulated
+and then replaced. These runs used slightly different measures, so do
+not compare them with the tables above.</p>
+<table>
+<thead>
+<tr class="header">
+<th>3 to 6 mm from the nozzle, 0.3 mm over bed</th>
+<th>Flow per fan, CFM</th>
+<th>Speed, m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First bracket layout</td>
+<td>1.00 / 1.01</td>
+<td>6.5</td>
+</tr>
+<tr class="even">
+<td>First layout, filled rear chamber</td>
+<td>1.04 / 1.05</td>
+<td>6.7</td>
+</tr>
+<tr class="odd">
+<td>First layout, bigger outlets</td>
+<td>1.20 / 1.21</td>
+<td>4.2</td>
+</tr>
+<tr class="even">
+<td>Second duct layout (fed above the outlet, about 30 mm of channel
+left out)</td>
+<td>2.18 / 2.19</td>
+<td>7.6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One mesh for each design and no mesh refinement study. Differences
+of about 1 m/s or less are not reliable.</li>
+<li>Real blower curves are not straight lines.</li>
+<li>No heat, no moving toolhead, no printed part and no comparison with
+a measured head.</li>
+<li>The results do not show how well overhangs will print.</li>
+</ul>
+</body></html>

@@ -4,15 +4,17 @@ Dual 5015 part cooling and a Cartographer V4 mount for the YUDX tool changer hea
 
 This is a remix. Only the modified and new parts are here. Print the rest of the head, and the dock, from the original YUDX files.
 
-**Status: beta.** Earlier versions of the ducts have been test printed. The final ducts in the 45 degree print orientation given below have not been test-sliced or printed. The Cartographer mount, zip tie slots and X striker fit are not yet confirmed on a printer.
+**Status: beta.** Earlier versions of the ducts have been test printed. The final ducts have not been test-sliced or printed in the supplied 45 degree orientation. The Cartographer mount, zip tie slots and X striker fit are not yet confirmed on a printer.
 
 ## Files
 
+STEP files are in [CAD](CAD/). STL files are in [docs/files](docs/files/).
+
 | Part | What it does | Download |
 |---|---|---|
-| Wyvern ducts | Both blower ducts in one piece, with the rear deflector wall and Cartographer V4 mount | [YUDX Wyvern ducts.step](docs/files/YUDX%20Wyvern%20ducts.step), [YUDX Wyvern ducts.stl](docs/files/YUDX%20Wyvern%20ducts.stl), [YUDX Wyvern ducts print orientation.stl](docs/files/YUDX%20Wyvern%20ducts%20print%20orientation.stl) |
-| X Carriage Extruder Connector | Rear mount with holes for the blowers and zip tie slots beside the cable holes | [X Carriage Extruder Connector.step](docs/files/X%20Carriage%20Extruder%20Connector.step), [X Carriage Extruder Connector.stl](docs/files/X%20Carriage%20Extruder%20Connector.stl) |
-| X endstop striker | Lets the narrower travel still reach the X switch | [X endstop striker.step](docs/files/X%20endstop%20striker.step), [X endstop striker.stl](docs/files/X%20endstop%20striker.stl) |
+| Wyvern ducts | Both blower ducts in one piece, with the rear deflector wall and Cartographer V4 mount | [YUDX Wyvern ducts.step](CAD/YUDX%20Wyvern%20ducts.step), [YUDX Wyvern ducts.stl](docs/files/YUDX%20Wyvern%20ducts.stl), [YUDX Wyvern ducts print orientation.stl](docs/files/YUDX%20Wyvern%20ducts%20print%20orientation.stl) |
+| X Carriage Extruder Connector | Rear mount with holes for the blowers and zip tie slots beside the cable holes | [X Carriage Extruder Connector.step](CAD/X%20Carriage%20Extruder%20Connector.step), [X Carriage Extruder Connector.stl](docs/files/X%20Carriage%20Extruder%20Connector.stl) |
+| X endstop striker | Lets the narrower travel still reach the X switch | [X endstop striker.step](CAD/X%20endstop%20striker.step), [X endstop striker.stl](docs/files/X%20endstop%20striker.stl) |
 
 ## Hardware
 
@@ -32,16 +34,6 @@ This list covers only what fastens to or through the three parts above. Counts c
 | M3x6 screw | 2 | Cartographer |
 | M3x16 socket head and nut | 1 | Striker adjuster |
 | Zip tie, 2.5 to 3 mm wide | 2 | Blower cables |
-
-## Printing
-
-\[YOUR SETTINGS: layer height, walls, infill.\] The designer prints in PLA and PETG. Parts near the hotend may soften in a warm chamber, so ABS or ASA is the safer choice for them.
-
-**Ducts:** use `YUDX Wyvern ducts print orientation.stl`, already tipped 45 degrees. Suggested: a brim (bed contact is only about 11 mm²), supports from the build plate only, and a support threshold of 35 to 40 degrees from horizontal. This has not been test-sliced, so check the preview for supports inside the air passages.
-
-![Duct print orientation: tipped 45 degrees.](docs/images/wyvern-print-orientation.png)
-
-*Duct print orientation: tipped 45 degrees.*
 
 ## Heat-set inserts
 
@@ -107,9 +99,9 @@ These are computer simulations of the Wyvern ducts with both 5015 fans. Nothing 
 |---|---|---|
 | Average air speed 3 to 6 mm from the nozzle | 5.8 m/s | 9.0 m/s |
 | Front | 6.9 m/s | 9.2 m/s |
-| Back | 6.8 m/s | 8.2 m/s |
-| Left | 4.8 m/s | 9.4 m/s |
-| Right | 4.8 m/s | 9.3 m/s |
+| Back | 6.9 m/s | 8.2 m/s |
+| Left | 4.8 m/s | 9.5 m/s |
+| Right | 4.8 m/s | 9.4 m/s |
 
 Each fan moves about 1.6 CFM through its duct (rated 6.31 CFM with nothing attached). Differences of about 1 m/s or less are within the uncertainty of the test. Close to the bed the sides get less air than the front and back, so check side-facing overhangs first.
 
@@ -118,6 +110,8 @@ Each fan moves about 1.6 CFM through its duct (rated 6.31 CFM with nothing attac
 *Simulated air speed and flow direction around the nozzle, 1.2 mm and 0.3 mm over the bed. Dashed circles are 3 and 6 mm out.*
 
 **Method:** OpenFOAM v2412, steady flow, k-omega SST turbulence model, one mesh of about 413,000 cells, air at 40 °C, no heat from the hotend, idealised straight-line fan curve, hotend fan not included.
+
+The full set of tests, including the comparison with the 3010 toolhead, is in the [airflow study](docs/airflow-study.md).
 
 ## Credits
 
