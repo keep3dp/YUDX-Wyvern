@@ -115,13 +115,11 @@ The full set of tests, including the comparison with the 3010 toolhead, is in th
 
 ## Credits
 
-- YUDX tool changer, the design this remixes: \[AUTHOR, LINK, LICENSE\]
-- YUDX Mantis EVVE, the duct and fan mount layout this builds on: \[AUTHOR, LINK, LICENSE\]
-- Voron 2.4 and Trident by the Voron Design team: \[LINK, LICENSE\]
-- Cartographer V4 by Cartographer 3D: \[LINK\]
-- Other parts reused or adapted: \[NAME, LINK, LICENSE, or delete this line\]
+- YUDX tool changer, the design this remixes: \[dumplinglab, [LINK](https://github.com/dumplinglab/YUDX-tool-changer), GPL 3.0\]
+- YUDX Mantis EVVE, the duct and fan mount layout this builds on: \[Keep3DP, Unreleased, GPL 3.0\]
 
-Original YUDX, Mantis, Cartographer and blower files are not included. Get them from their authors.
+
+Original YUDX files are not included. Get them from their authors.
 
 ## License
 
