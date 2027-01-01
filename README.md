@@ -15,6 +15,7 @@ STEP files are in [CAD](CAD/). STL files are in [STL](STL/).
 | Wyvern ducts | Both blower ducts in one piece, with the rear deflector wall and Cartographer V4 mount | [YUDX Wyvern ducts.step](CAD/YUDX%20Wyvern%20ducts.step), [YUDX Wyvern ducts.stl](STL/YUDX%20Wyvern%20ducts.stl) |
 | X Carriage Extruder Connector | Rear mount with holes for the blowers and zip tie slots beside the cable holes | [X Carriage Extruder Connector.step](CAD/X%20Carriage%20Extruder%20Connector.step), [X Carriage Extruder Connector.stl](STL/X%20Carriage%20Extruder%20Connector.stl) |
 | X endstop striker | Lets the narrower travel still reach the X switch | [X endstop striker.step](CAD/X%20endstop%20striker.step), [X endstop striker.stl](STL/X%20endstop%20striker.stl) |
+| Dock Spacer | Spaces the docks apart so the wider head fits | [dock-spacer-171.step](CAD/dock-spacer-171.step), [dock-spacer-171.stl](STL/dock-spacer-171.stl) |
 
 ## Printing
 
@@ -33,7 +34,7 @@ Use the Voron standard settings:
 
 ## Hardware
 
-This list covers only what fastens to or through the three parts above. Counts come from the CAD, so check them against a real build.
+This list covers only what fastens to or through the ducts, connector and striker. Counts come from the CAD, so check them against a real build.
 
 | Item | Qty | Used for |
 |---|---|---|
@@ -98,7 +99,7 @@ Everything in this section was checked in CAD only.
 
 **Y clearance:** about 12 mm to the front door and about 2 mm to the rear motor mounts. Home slowly and move by hand first.
 
-**Docks:** the docks cannot sit side by side. A 17.1 mm gap between docks (56.9 mm centre to centre) leaves 0.95 mm beside each duct. At that spacing 6 docks need 284.5 mm of X travel and 7 need 341.4 mm, so plan on 6, not the 8 in the YUDX kit. Docking has not been tried on a printer.
+**Docks:** the docks cannot sit side by side. A 17.1 mm gap between docks (56.9 mm centre to centre) leaves 0.95 mm beside each duct. At that spacing 6 docks need 284.5 mm of X travel and 7 need 341.4 mm, so plan on 6, not the 8 in the YUDX kit. Docking has not been tried on a printer. The Dock Spacer is listed under Files.
 
 ![Dock spacing in CAD: 17.1 mm between docks.](docs/images/dock-spacing.png)
 
