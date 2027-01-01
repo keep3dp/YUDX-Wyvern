@@ -16,6 +16,21 @@ STEP files are in [CAD](CAD/). STL files are in [STL](STL/).
 | X Carriage Extruder Connector | Rear mount with holes for the blowers and zip tie slots beside the cable holes | [X Carriage Extruder Connector.step](CAD/X%20Carriage%20Extruder%20Connector.step), [X Carriage Extruder Connector.stl](STL/X%20Carriage%20Extruder%20Connector.stl) |
 | X endstop striker | Lets the narrower travel still reach the X switch | [X endstop striker.step](CAD/X%20endstop%20striker.step), [X endstop striker.stl](STL/X%20endstop%20striker.stl) |
 
+## Printing
+
+Use the Voron standard settings:
+
+- ABS, ASA or better
+- 4 walls
+- 5 top and bottom layers
+- 40% infill
+
+**Supports for the Wyvern ducts:** Normal (Snug), painted on, as shown below. Do not support the inside of the ducts. At each outlet, paint only the outer edge.
+
+![Support painting on the Wyvern ducts, seen in the slicer. Green is support.](docs/images/print-supports.png)
+
+*Support painting on the Wyvern ducts, seen in the slicer. Green is support.*
+
 ## Hardware
 
 This list covers only what fastens to or through the three parts above. Counts come from the CAD, so check them against a real build.
