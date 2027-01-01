@@ -8,13 +8,13 @@ This is a remix. Only the modified and new parts are here. Print the rest of the
 
 ## Files
 
-STEP files are in [CAD](CAD/). STL files are in [docs/files](docs/files/).
+STEP files are in [CAD](CAD/). STL files are in [STL](STL/).
 
 | Part | What it does | Download |
 |---|---|---|
-| Wyvern ducts | Both blower ducts in one piece, with the rear deflector wall and Cartographer V4 mount | [YUDX Wyvern ducts.step](CAD/YUDX%20Wyvern%20ducts.step), [YUDX Wyvern ducts.stl](docs/files/YUDX%20Wyvern%20ducts.stl), [YUDX Wyvern ducts print orientation.stl](docs/files/YUDX%20Wyvern%20ducts%20print%20orientation.stl) |
-| X Carriage Extruder Connector | Rear mount with holes for the blowers and zip tie slots beside the cable holes | [X Carriage Extruder Connector.step](CAD/X%20Carriage%20Extruder%20Connector.step), [X Carriage Extruder Connector.stl](docs/files/X%20Carriage%20Extruder%20Connector.stl) |
-| X endstop striker | Lets the narrower travel still reach the X switch | [X endstop striker.step](CAD/X%20endstop%20striker.step), [X endstop striker.stl](docs/files/X%20endstop%20striker.stl) |
+| Wyvern ducts | Both blower ducts in one piece, with the rear deflector wall and Cartographer V4 mount | [YUDX Wyvern ducts.step](CAD/YUDX%20Wyvern%20ducts.step), [YUDX Wyvern ducts.stl](STL/YUDX%20Wyvern%20ducts.stl), [YUDX Wyvern ducts print orientation.stl](STL/YUDX%20Wyvern%20ducts%20print%20orientation.stl) |
+| X Carriage Extruder Connector | Rear mount with holes for the blowers and zip tie slots beside the cable holes | [X Carriage Extruder Connector.step](CAD/X%20Carriage%20Extruder%20Connector.step), [X Carriage Extruder Connector.stl](STL/X%20Carriage%20Extruder%20Connector.stl) |
+| X endstop striker | Lets the narrower travel still reach the X switch | [X endstop striker.step](CAD/X%20endstop%20striker.step), [X endstop striker.stl](STL/X%20endstop%20striker.stl) |
 
 ## Hardware
 
