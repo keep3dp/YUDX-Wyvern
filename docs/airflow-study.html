@@ -17,11 +17,13 @@ back.</li>
 <li>At 0.3 mm the first design had a slightly higher average (6.4
 against 5.8 m/s, within the uncertainty), but the Wyvern's weakest slice
 is stronger (3.7 against 2.4 m/s).</li>
-<li>A comparison with the stock YUDX toolhead will be added. Its
-simulation is not finished.</li>
+<li>Against the stock YUDX toolhead (one 5020 blower), the Wyvern gives
+9.0 against 5.9 m/s at 1.2 mm. At 0.3 mm they are close, 5.8 against 5.4
+m/s, which is within the uncertainty. The Wyvern's blowers move 3.3 CFM
+in total against 1.2.</li>
 </ul>
 <p><img src="images/airflow-summary.png"
-alt="Air speed near the nozzle and flow per fan for each design." /></p>
+alt="Air speed near the nozzle and total blower flow for each design." /></p>
 <h2 id="how-the-tests-were-run">How the tests were run</h2>
 <ul>
 <li>OpenFOAM v2412, <code>simpleFoam</code>, steady flow, k-omega SST
@@ -31,6 +33,8 @@ turbulence model.</li>
 <li>Each blower is a straight-line fan curve. 5015: 6.31 CFM free flow,
 23.7 mmH2O static pressure. 3010: 2.13 CFM, 15.18 mmH2O.</li>
 <li>The hotend cooling fan is not running.</li>
+<li>Stock 5020: 3.78 CFM free flow, 11 mmH2O static pressure
+(assumed).</li>
 <li><strong>Ring:</strong> area-weighted mean air speed 3 to 6 mm from
 the nozzle axis. Front, back, left and right are quarters of that ring.
 <strong>Weakest</strong> is the slowest 15° slice.</li>
@@ -113,6 +117,15 @@ the nozzle axis. Front, back, left and right are quarters of that ring.
 <td>4.0</td>
 <td>2.7</td>
 </tr>
+<tr class="even">
+<td>Stock YUDX (5020)</td>
+<td>5.9</td>
+<td>7.2</td>
+<td>3.3</td>
+<td>6.7</td>
+<td>6.5</td>
+<td>1.5</td>
+</tr>
 </tbody>
 </table>
 <h2 id="results-03-mm-over-the-bed-ms">Results, 0.3 mm over the bed
@@ -193,6 +206,15 @@ the nozzle axis. Front, back, left and right are quarters of that ring.
 <td>5.1</td>
 <td>2.1</td>
 </tr>
+<tr class="even">
+<td>Stock YUDX (5020)</td>
+<td>5.4</td>
+<td>5.8</td>
+<td>4.5</td>
+<td>6.0</td>
+<td>5.3</td>
+<td>3.9</td>
+</tr>
 </tbody>
 </table>
 <h2 id="flow-per-fan-cfm">Flow per fan (CFM)</h2>
@@ -250,6 +272,7 @@ the nozzle axis. Front, back, left and right are quarters of that ring.
 </tr>
 </tbody>
 </table>
+<p>The stock head has one blower. Its flow was 1.20 CFM.</p>
 <h2 id="design-history">Design history</h2>
 <h3 id="shortened-openings-and-angled-vanes">Shortened openings and
 angled vanes</h3>
@@ -288,6 +311,60 @@ heatsink overlaps on one side by about the same.</li>
 <li>One thin front plate would not mesh and was replaced with a simple
 stand-in.</li>
 </ul>
+<h2 id="wyvern-against-the-stock-yudx-toolhead">Wyvern against the stock
+YUDX toolhead</h2>
+<p><img src="images/airflow-stock.png"
+alt="Wyvern and stock YUDX toolhead: air speed near the nozzle and a side view." /></p>
+<p>The stock head blows from one 5020 blower behind the carriage through
+two ducts. Its weak side is behind the nozzle: 3.3 m/s at 1.2 mm against
+8.2 for the Wyvern.</p>
+<p>The exact stock blower has no published pressure figure that we
+found. Free flow was taken as 3.78 CFM (middle of a comparable part's
+3.62 to 3.94), and three static pressures were run:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Assumed 5020 pressure</th>
+<th>Flow, CFM</th>
+<th>0.3 mm over bed</th>
+<th>1.2 mm over bed</th>
+<th>Back, 1.2 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7 mmH2O</td>
+<td>0.99</td>
+<td>4.4</td>
+<td>4.9</td>
+<td>2.8</td>
+</tr>
+<tr class="even">
+<td>11 mmH2O (used above)</td>
+<td>1.20</td>
+<td>5.4</td>
+<td>5.9</td>
+<td>3.3</td>
+</tr>
+<tr class="odd">
+<td>14 mmH2O</td>
+<td>1.32</td>
+<td>6.0</td>
+<td>6.5</td>
+<td>3.7</td>
+</tr>
+<tr class="even">
+<td>Wyvern, for reference</td>
+<td>3.25</td>
+<td>5.8</td>
+<td>9.0</td>
+<td>8.2</td>
+</tr>
+</tbody>
+</table>
+<p>Also assumed: the blower seals to its duct, and it is modelled at its
+outlet face. The original bed switch is in place. The nozzle position
+comes from the toolhead file.</p>
 <h2 id="earlier-bracket-layouts">Earlier bracket layouts</h2>
 <p>Before the current duct design, two other 5015 layouts were simulated
 and then replaced. These runs used slightly different measures, so do

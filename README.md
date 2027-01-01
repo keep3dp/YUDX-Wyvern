@@ -111,7 +111,7 @@ Each fan moves about 1.6 CFM through its duct (rated 6.31 CFM with nothing attac
 
 **Method:** OpenFOAM v2412, steady flow, k-omega SST turbulence model, one mesh of about 413,000 cells, air at 40 °C, no heat from the hotend, idealised straight-line fan curve, hotend fan not included.
 
-The full set of tests, including the comparison with the 3010 toolhead, is in the [airflow study](docs/airflow-study.md).
+The full set of tests, including comparisons with the stock YUDX and 3010 toolheads, is in the [airflow study](docs/airflow-study.md).
 
 ## Credits
 
