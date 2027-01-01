@@ -58,7 +58,7 @@ This list covers only what fastens to or through the three parts above. Counts c
 3. Start from a Y offset of about 27 mm (probe behind the nozzle) and X offset 0, then verify.
 4. Keep added metal out of the zone above the coil.
 
-**X endstop:** fit the striker to the right duct flange and set the screw so it clicks the switch before the hard stop. Then measure and set `position_endstop` and `position_max` in Klipper.
+**X endstop:** fit the striker to the right duct flange and set the screw so it clicks the switch before the hard stop. 
 
 ![The striker at the Voron 2.4 X switch (CAD view, drawn with an earlier duct shape).](docs/images/striker-in-place.png)
 
